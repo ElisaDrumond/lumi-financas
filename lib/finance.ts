@@ -189,8 +189,9 @@ export function forecastOpening(data:FinanceData,period:string,account:string|nu
   let cursor=new Date(Date.UTC(Number(latest.period.slice(0,4)),Number(latest.period.slice(5)),1)).toISOString().slice(0,7);
   for(let i=0;cursor<period&&i<240;i++){
    const monthly=monthlyForecast(data,cursor,account);
-   // An unused spending envelope is a monthly provision, not a bank debit or carryover.
-   opening+=monthly.net+monthly.budgetAdditional+oldSettlementFlow(data,cursor,latest.period,account).net;
+   // Unclosed months carry their full forecast, including budget envelopes.
+   // Reconciled months instead use the actual bank balance saved at closing.
+   opening+=monthly.net+oldSettlementFlow(data,cursor,latest.period,account).net;
    cursor=new Date(Date.UTC(Number(cursor.slice(0,4)),Number(cursor.slice(5)),1)).toISOString().slice(0,7);
   }
   return opening;
@@ -207,10 +208,10 @@ export function forecastOpening(data:FinanceData,period:string,account:string|nu
  if(!dates.length)return baseline;
  let cursor=dates.reduce((old,date)=>date<old?date:old);
  let opening=baseline;
- // The initial account balances are the baseline; only known budget months are rolled forward.
+ // Roll forward the full forecast, including budget envelopes, until a reconciled closing replaces it.
  for(let i=0;cursor<period&&i<240;i++){
   const monthly=monthlyForecast(data,cursor,account);
-  opening+=monthly.net+monthly.budgetAdditional;
+  opening+=monthly.net;
   const next=new Date(Date.UTC(Number(cursor.slice(0,4)),Number(cursor.slice(5)),1)).toISOString().slice(0,7);
   cursor=next;
  }

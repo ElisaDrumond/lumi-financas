@@ -496,10 +496,12 @@ test('subcategorias reutilizáveis separam múltiplos orçamentos na mesma categ
 
 test('limites previstos impactam saídas e saldo projetado sem duplicar despesas lançadas',()=>{
  const {monthlyBudgetImpact,categoryBudgetSummary}=require('../.test-build/budgets');
+ const {forecastOpening}=require('../.test-build/finance');
  const month=shifted(16),next=shifted(17);
  const account=add('accounts',{name:'Conta impacto orçamento',initial_balance:1000000});
  const category=add('categories',{name:'Alimentação impacto orçamento',type:'expense'});
  const before=readAll(month);
+ const nextOpeningBeforeBudget=forecastOpening(before,next);
  const base=monthlyForecast(before,month).expense;
  const balanceBefore=accountBalance(before,account);
  const horti=add('category-budget-save',{category_id:category,label_name:'Hortifruti',amount_cents:25000,start_period:month});
@@ -511,6 +513,7 @@ test('limites previstos impactam saídas e saldo projetado sem duplicar despesas
  assert.equal(monthlyForecast(data,month).budgetAdditional,effect.additional_cents);
  assert.equal(accountBalance(data,account),balanceBefore,'limite não movimenta conta bancária');
  assert.equal(planningSummary(data,month).projected,planningSummary(before,month).projected-150000);
+ assert.equal(forecastOpening(data,next),nextOpeningBeforeBudget-150000,'orçamento reservado reduz a abertura projetada do próximo mês');
  const planned=add('transactions',{description:'Feira futura',type:'expense',category_id:category,budget_label_name:'Hortifruti',amount_cents:10000,date:month+'-10',account_id:account,status:'planned'});
  data=readAll(month);
  assert.equal(monthlyForecast(data,month).expense,base+150000,'despesa prevista consome limite em vez de somar duas vezes');
@@ -522,6 +525,7 @@ test('limites previstos impactam saídas e saldo projetado sem duplicar despesas
  const over=add('transactions',{description:'Mercado acima do teto',type:'expense',category_id:category,budget_label_name:'Mercado',amount_cents:130000,date:month+'-12',account_id:account,status:'completed'});
  data=readAll(month);
  assert.equal(monthlyForecast(data,month).expense,base+155000,'gasto acima do limite aumenta a saída prevista');
+ assert.equal(forecastOpening(data,next),nextOpeningBeforeBudget-155000,'a abertura seguinte considera também o excesso de gastos');
  assert.equal(categoryBudgetSummary(data,month,account).find(b=>b.id===market).over_limit,true);
  const selected=monthlyForecast(data,month,account);
  assert.equal(selected.budgetAdditional,0,'um limite comum não pode ser arbitrariamente alocado a uma conta específica');
@@ -532,7 +536,7 @@ test('limites previstos impactam saídas e saldo projetado sem duplicar despesas
  assert.equal(db.prepare('PRAGMA integrity_check').get().integrity_check,'ok');
 });
 
-test('limite não gasto não é transportado; conciliação congela resultado dos orçamentos',()=>{
+test('saldo futuro considera orçamento projetado; fechamento transporta saldo real',()=>{
  const {forecastOpening,monthlyForecast}=require('../.test-build/finance');
  const {closingPreview,closeMonth,reopenMonth}=require('../.test-build/closing');
  const prev=shifted(-4),next=shifted(-3);
@@ -544,7 +548,7 @@ test('limite não gasto não é transportado; conciliação congela resultado do
  const expense=add('transactions',{description:'Gasto hortifruti conciliação',type:'expense',amount_cents:18000,date:prev+'-05',category_id:category,budget_label_name:'Hortifruti sobra',account_id:account,status:'completed'});
  let data=readAll(next);
  assert.equal(monthlyForecast(data,prev).budgetAdditional-monthlyForecast(base,prev).budgetAdditional,7000);
- assert.equal(forecastOpening(data,next)-baselineOpening,-18000,'o gasto real transita, mas a reserva de 7000 não');
+ assert.equal(forecastOpening(data,next)-baselineOpening,-25000,'antes do fechamento, a projeção inclui 18000 pagos e 7000 reservados');
  const preview=closingPreview(prev);
  const budget=preview.budgets.find(b=>b.id===id);
  assert.ok(budget);
@@ -566,6 +570,37 @@ test('limite não gasto não é transportado; conciliação congela resultado do
  reopenMonth(prev);
  assert.equal(readAll(next).monthClosureBudgets.some(b=>b.closure_id===frozen.id),false);
  assert.equal(readAll(next).transactions.some(tx=>tx.id===expense),true);
+});
+
+test('dezembro com orçamento previsto abre janeiro com saldo projetado sem sobra fictícia',()=>{
+ const temporary=path.join(directory,'budget-forward-projection.db');
+ const code=`const assert=require('node:assert/strict');
+const {updateDb,readAll}=require('./.test-build/data');
+const {closingPreview,closeMonth}=require('./.test-build/closing');
+const {planningSummary,accountBalance}=require('./.test-build/finance');
+const now=new Date().toLocaleDateString('en-CA').slice(0,7);
+const shifted=n=>{const [y,m]=now.split('-').map(Number);return new Date(Date.UTC(y,m-1+n,1)).toISOString().slice(0,7)};
+const nov=shifted(-1),dec=shifted(0),jan=shifted(1),feb=shifted(2);
+const add=(kind,row)=>Number(updateDb(kind,row).lastInsertRowid);
+const account=add('accounts',{name:'Conta teste projeção de dezembro',initial_balance:0});
+const closing=closingPreview(nov);
+closeMonth({period:nov,accounts:closing.accounts.map(a=>({account_id:a.id,reconciled_cents:a.calculated_cents,expected_calculated_cents:a.calculated_cents})),decisions:[]});
+const category=add('categories',{name:'Mercado teste orçamento',type:'expense'});
+add('category-budget-save',{category_id:category,label_name:'Mercado',amount_cents:195000,start_period:dec});
+add('transactions',{description:'Entradas dezembro',type:'income',amount_cents:784948,date:dec+'-10',account_id:account,status:'planned'});
+add('transactions',{description:'Outras despesas dezembro',type:'expense',amount_cents:575378,date:dec+'-15',account_id:account,status:'planned'});
+const data=readAll(feb);
+const december=planningSummary(data,dec),january=planningSummary(data,jan),february=planningSummary(data,feb);
+assert.equal(december.openingBalance,0);
+assert.equal(december.income,784948);
+assert.equal(december.expense,770378);
+assert.equal(december.projected,14570);
+assert.equal(january.openingBalance,14570,'janeiro herda o saldo integral de dezembro');
+assert.equal(february.openingBalance,-180430,'o orçamento de janeiro afeta fevereiro');
+assert.equal(accountBalance(data,account),0,'reserva prevista não altera caixa real');
+console.log('ok');`;
+ const output=execFileSync(process.execPath,['-e',code],{cwd:process.cwd(),env:{...process.env,LUMI_DB_PATH:temporary},encoding:'utf8'});
+ assert.equal(output.trim(),'ok');
 });
 
 test('cores sorteadas são únicas e não mudam cadastros financeiros',()=>{
