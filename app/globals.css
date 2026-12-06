@@ -361,3 +361,142 @@
 @media(max-width:700px){.lumi-obligation-editor{justify-content:flex-start;width:100%}}
 
 .month-close-decision-summary{display:block;margin-top:5px;color:#866fba;font-weight:750;font-size:11px}
+
+
+/* Lumi planning workspace — glassmorphism modules with user-owned ordering. */
+.lumi-planning-shell{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(250,247,255,.67) 46%,rgba(243,250,255,.65));}
+.lumi-planning-shell>.panel-header{margin-bottom:13px}
+.lumi-planning-shell>.panel-header h3{font-size:21px;letter-spacing:-.35px}
+.lumi-planning-shell>.planning-toolbar{border-bottom:1px solid rgba(183,169,216,.15);margin:12px 0 18px;padding-bottom:17px}
+.lumi-planning-shell .financial-overview{grid-template-columns:minmax(245px,.9fr) minmax(0,2.1fr);grid-template-areas:"projected primary" "metrics metrics";gap:12px;margin:18px 0 22px;align-items:stretch}
+.lumi-planning-shell .projected-balance{grid-area:projected;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;padding:19px 20px;gap:9px;border-radius:21px}
+.lumi-planning-shell .projection-icon{height:39px;width:39px;border-radius:12px}
+.lumi-planning-shell .projection-icon svg{height:21px;width:21px}
+.lumi-planning-shell .projection-copy{flex:initial}
+.lumi-planning-shell .projection-copy h4{font-size:14px}
+.lumi-planning-shell .projection-copy p{font-size:10px;line-height:1.55}
+.lumi-planning-shell .projection-result{width:100%;text-align:left;padding:0}
+.lumi-planning-shell .projection-result>strong{font-size:clamp(25px,2.5vw,36px)}
+.lumi-planning-shell .projection-result>span{justify-content:flex-start}
+.lumi-planning-shell .financial-primary-grid{grid-area:primary;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lumi-planning-shell .financial-summary-card{padding:17px;border-radius:19px}
+.lumi-planning-shell .financial-card-heading h4{font-size:12px}
+.lumi-planning-shell .financial-icon{width:34px;height:34px;border-radius:11px}
+.lumi-planning-shell .financial-icon svg{width:17px;height:17px}
+.lumi-planning-shell .financial-value{font-size:clamp(19px,1.9vw,28px);margin:22px 0 18px}
+.lumi-planning-shell .financial-secondary{font-size:10px}
+.lumi-planning-shell .financial-secondary b{font-size:11px}
+.lumi-planning-shell .financial-metrics-grid{grid-area:metrics;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.lumi-planning-shell .financial-metric-card{border-radius:15px;padding:12px 13px}
+.lumi-planning-shell .financial-metric-card strong{font-size:clamp(12px,1.25vw,17px)}
+.lumi-planning-workspace{margin:10px 0 20px;min-width:0}
+.lumi-board-top{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin:10px 0 17px}
+.lumi-board-kicker{font-size:9px;color:#a392bf;letter-spacing:1.8px;font-weight:800}
+.lumi-board-heading h3{font:750 26px/1.12 'Outfit',sans-serif;letter-spacing:-.5px;color:#483c60;margin:7px 0}
+.lumi-board-heading h3 span{color:#b99df0}
+.lumi-board-heading p{margin:0;color:#968aa5;font-size:12px}
+.lumi-board-toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.lumi-board-view{display:flex;align-items:center;gap:3px;padding:4px;border:1px solid #e8dff5;border-radius:12px;background:rgba(248,244,255,.75)}
+.lumi-board-view button,.lumi-board-customize{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:9px;background:transparent;color:#86759d;padding:9px 12px;font:700 11px 'DM Sans',sans-serif;white-space:nowrap}
+.lumi-board-view button.active{background:linear-gradient(115deg,#af98ed,#929ce8);color:white;box-shadow:0 4px 11px #9585cc2e}
+.lumi-board-customize{border:1px solid #e2d6f2;background:rgba(255,255,255,.84);color:#816ab0;padding:12px 14px}
+.lumi-board-customize:hover,.lumi-board-customize.is-active{background:#efe9ff;border-color:#cab8ec}
+.lumi-board-attention{padding:16px;border:1px solid #eadff4;border-radius:19px;background:linear-gradient(110deg,rgba(248,240,255,.87),rgba(255,250,248,.81),rgba(240,249,255,.76));margin:0 0 20px}
+.lumi-board-attention-title{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.lumi-attention-spark{width:27px;height:27px;display:grid;place-items:center;color:#a277d5;border-radius:10px;background:#eee4fb;font-size:17px}
+.lumi-board-attention-title strong{font:750 14px 'Outfit',sans-serif;color:#554669}
+.lumi-board-attention-title small{margin-left:auto;font-size:10px;color:#9d91a8}
+.lumi-board-attention-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px}
+.lumi-attention-item{text-align:left;border:1px solid #ede4f2;border-radius:13px;padding:11px 12px;background:#ffffffb3;color:#625574;display:flex;align-items:center;gap:10px;min-width:0}
+.lumi-attention-item:hover{background:white;border-color:#ccb7ef;transform:translateY(-1px)}
+.lumi-attention-item>span:nth-child(2){display:grid;gap:4px;flex:1;min-width:0}
+.lumi-attention-item strong{font-size:11px;color:#5d4b72}
+.lumi-attention-item small{font-size:10px;color:#9a8fa6;line-height:1.35}
+.lumi-attention-number{display:grid;place-items:center;min-width:33px;height:33px;padding:0 5px;border-radius:10px;background:#f1eaff;color:#9275c5;font-weight:800;font-size:13px}
+.lumi-attention-item.tone-warning .lumi-attention-number{background:#fcebe8;color:#bb7c83}
+.lumi-attention-item>svg{flex-shrink:0;color:#9c88bd}
+.lumi-board-settings{border:1px dashed #c9b3ef;background:linear-gradient(120deg,#f9f5ffef,#f6f9ffeb);border-radius:16px;padding:16px;margin-bottom:15px}
+.lumi-board-settings-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#56476d;font-size:13px}
+.lumi-board-settings-title button{display:inline-flex;align-items:center;gap:6px;background:white;border:1px solid #e5d8f7;padding:8px 11px;border-radius:9px;font-size:11px;color:#8b73b0}
+.lumi-board-settings p{font-size:11px;line-height:1.55;color:#9584a7;margin:10px 0 12px}
+.lumi-board-visibility{display:flex;flex-wrap:wrap;gap:7px}
+.lumi-board-visibility button{border:1px solid #decff0;border-radius:999px;padding:7px 10px;display:inline-flex;align-items:center;gap:6px;background:#fff;color:#785e9a;font-size:10px;font-weight:700}
+.lumi-board-visibility button.is-hidden{opacity:.68;border-style:dashed;background:#f5f2f9}
+.lumi-board-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.lumi-board-grid.is-list{grid-template-columns:minmax(0,1fr)}
+.lumi-board-widget{min-width:0;border:1px solid rgba(224,213,242,.75);border-radius:20px;overflow:hidden;background:linear-gradient(130deg,rgba(255,255,255,.85),rgba(248,246,255,.72) 60%,rgba(239,249,255,.66));box-shadow:0 8px 20px #877aa010,inset 0 1px 0 white;scroll-margin-top:20px;transition:border-color .16s,box-shadow .16s,transform .16s}
+.lumi-board-widget:hover{border-color:#d1c2eb;box-shadow:0 9px 24px #8d77b71a}
+.lumi-board-widget.size-full,.lumi-board-grid.is-list .lumi-board-widget{grid-column:1/-1}
+.lumi-board-grid:not(.is-list) .lumi-board-widget:has(.lumi-board-widget-content){grid-column:1/-1}
+.lumi-board-widget.is-drop-target{outline:2px dashed #a888df;outline-offset:3px}
+.lumi-board-grid.is-editing .lumi-board-widget{border-style:dashed}
+.lumi-board-widget-head{display:flex;align-items:center;gap:6px;padding:11px 14px;min-width:0}
+.lumi-board-widget-open{appearance:none;width:100%;min-width:0;text-align:left;display:flex;align-items:center;gap:12px;border:0;background:transparent;color:#493e5e;padding:6px 2px;cursor:pointer}
+.lumi-widget-icon{display:grid;place-items:center;flex-shrink:0;height:42px;width:42px;border-radius:13px;background:linear-gradient(135deg,#f0eafa,#edf0fe);color:#9780ce}
+.lumi-widget-labels{display:grid;gap:5px;flex:1;min-width:0}
+.lumi-widget-labels strong{font:750 15px/1.25 'Outfit',sans-serif;overflow-wrap:anywhere}
+.lumi-widget-labels small{color:#9b90aa;font:500 10px/1.45 'DM Sans',sans-serif}
+.lumi-widget-count{flex-shrink:0;background:#f0ebfa;color:#917cbb;border-radius:999px;padding:6px 9px;min-width:29px;text-align:center;font-weight:750;font-size:10px}
+.lumi-widget-chevron{color:#a99abc;display:grid;place-items:center;flex-shrink:0}
+.lumi-board-widget-actions{display:flex;align-items:center;flex-shrink:0;gap:2px}
+.lumi-board-widget-actions button{display:grid;place-items:center;border:1px solid transparent;border-radius:8px;background:#f5f0fd;color:#8e77b1;height:29px;width:29px;padding:0}
+.lumi-board-widget-actions button:hover{border-color:#d8c4ef;background:#eee5fc}
+.lumi-board-drag-label{display:grid;place-items:center;color:#a390bc;padding:5px;cursor:grab}
+.lumi-board-widget-content{border-top:1px solid #eae2f2;padding:16px 17px 19px;min-width:0}
+.lumi-board-widget-content .planning-fold-body{padding:0;border:0}
+.lumi-board-widget-content .planning-fold-body>.footnote{padding:0;margin:0 0 13px;color:#9689a4}
+.lumi-board-widget-content .table-wrap{overflow-x:auto}
+.lumi-board-widget-content>.lumi-month-timeline,.lumi-board-widget-content>.monthly-budgets,.lumi-board-widget-content>.lumi-invoices,.lumi-board-widget-content>.month-close-section,.lumi-board-widget-content>.expense-chart{margin:0;border:0;box-shadow:none;border-radius:14px;background:transparent;padding:0}
+.lumi-board-widget-content .lumi-month-timeline-grid{gap:10px}
+.lumi-board-widget-content .monthly-budgets-top,.lumi-board-widget-content .monthly-budgets-body{padding:13px 5px}
+.lumi-board-widget-content .lumi-invoices-title h3,.lumi-board-widget-content .month-close-top h3,.lumi-board-widget-content .expense-chart-header h3{font-size:15px}
+.lumi-board-widget-content .carryover-row{gap:10px}
+.lumi-board-widget-content .lumi-obligation-editor{max-width:100%}
+.lumi-board-goal-list:empty::after{content:"Nenhuma movimentação para metas neste mês.";font-size:12px;color:#9c91a9}
+.lumi-board-footer-note{color:#a095af;font-size:10px;line-height:1.6;margin:15px 2px 4px}
+.lumi-board-empty{text-align:center;border:1px dashed #d9caee;border-radius:16px;padding:27px;color:#9789a8}
+.lumi-board-empty button{border:1px solid #ded0f0;border-radius:10px;background:#f0e8ff;color:#8269aa;padding:9px 13px;font-weight:700}
+@media(max-width:1320px){
+ .lumi-planning-shell .financial-overview{grid-template-columns:1fr;grid-template-areas:"projected" "primary" "metrics"}
+ .lumi-planning-shell .projected-balance{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px}
+ .lumi-planning-shell .projection-result{width:auto;min-width:max-content}
+ .lumi-planning-shell .projection-result>span{justify-content:flex-end}
+}
+@media(max-width:920px){
+ .lumi-board-grid{grid-template-columns:minmax(0,1fr)}
+ .lumi-board-widget.size-half{grid-column:1/-1}
+ .lumi-board-top{align-items:flex-start}
+ .lumi-planning-shell .financial-metrics-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lumi-planning-shell .financial-primary-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lumi-planning-shell .financial-primary-grid>:first-child{grid-column:auto}
+}
+@media(max-width:650px){
+ .lumi-board-top{gap:14px}
+ .lumi-board-heading h3{font-size:22px}
+ .lumi-board-toolbar{width:100%;justify-content:space-between}
+ .lumi-board-view button,.lumi-board-customize{padding:9px;font-size:10px}
+ .lumi-board-attention{padding:13px}
+ .lumi-board-attention-title{flex-wrap:wrap}
+ .lumi-board-attention-title small{margin-left:0}
+ .lumi-board-attention-list{grid-template-columns:1fr}
+ .lumi-board-widget-head{padding:9px 10px;flex-wrap:wrap}
+ .lumi-board-widget-open{gap:9px}
+ .lumi-widget-icon{width:35px;height:35px;border-radius:11px}
+ .lumi-widget-icon svg{width:16px;height:16px}
+ .lumi-widget-labels strong{font-size:14px}
+ .lumi-board-widget-actions{width:100%;justify-content:flex-end;padding-bottom:5px}
+ .lumi-board-widget-content{padding:13px 10px}
+ .lumi-planning-shell .projected-balance{display:flex;flex-direction:column;align-items:flex-start}
+ .lumi-planning-shell .projection-result{min-width:0}
+ .lumi-planning-shell .financial-primary-grid{grid-template-columns:1fr}
+ .lumi-planning-shell .financial-primary-grid>:first-child{grid-column:auto}
+ .lumi-planning-shell .financial-value{margin:12px 0;font-size:23px}
+ .lumi-planning-shell .financial-summary-card{padding:14px}
+ .lumi-planning-shell .financial-metrics-grid{grid-template-columns:1fr 1fr}
+ .lumi-planning-shell .financial-metric-card{padding:12px 8px;gap:7px}
+ .lumi-planning-shell .financial-metric-card>div{display:grid;gap:2px}
+ .lumi-planning-shell .financial-metric-card h4{font-size:10px}
+ .lumi-planning-shell .financial-metric-card strong{font-size:12px}
+ .lumi-planning-shell .metric-icon{width:28px;height:28px}
+}
+@media(prefers-reduced-motion:reduce){.lumi-board-widget,.lumi-attention-item{transition:none;transform:none!important}}
