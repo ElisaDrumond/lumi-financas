@@ -379,6 +379,7 @@
 .lumi-planning-shell .projection-result>strong{font-size:clamp(25px,2.5vw,36px)}
 .lumi-planning-shell .projection-result>span{justify-content:flex-start}
 .lumi-planning-shell .financial-primary-grid{grid-area:primary;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.lumi-planning-shell .financial-primary-grid>:first-child{grid-column:auto}
 .lumi-planning-shell .financial-summary-card{padding:17px;border-radius:19px}
 .lumi-planning-shell .financial-card-heading h4{font-size:12px}
 .lumi-planning-shell .financial-icon{width:34px;height:34px;border-radius:11px}
