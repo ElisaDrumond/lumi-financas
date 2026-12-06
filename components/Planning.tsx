@@ -98,33 +98,33 @@ export default function Planning({data,refresh}:Props){
    <PlanningWorkspace
     widgets={[
 {
- id:'scheduled',title:'Reprogramadas',description:'Contas e receitas trazidas de outros meses',icon:CalendarClock,count:scheduled.length,initialSize:'full',initialExpanded:false,
+ id:'scheduled',title:'Reprogramadas',description:'Contas e receitas trazidas de outros meses',icon:CalendarClock,count:scheduled.length,initialSize:'half',initialExpanded:false,
  content:(<><div className="planning-fold-body"><p className="footnote">Valores previstos para {period.slice(5)}/{period.slice(0,4)}, com vencimento original preservado. Não são pagamentos realizados.</p>
      {scheduled.length?<div className="carryover-list">{scheduled.map(item=><div className="carryover-row" key={item.kind+'-'+item.id}><div className="carryover-info"><strong>{item.description}</strong><small>{item.type==='income'?'A receber':'A pagar'} · Vencimento original: {new Date(item.due_on+'T12:00:00').toLocaleDateString('pt-BR')} · Previsto para {period.slice(5)}/{period.slice(0,4)}</small></div><div className="carryover-side"><strong>{money(item.remaining_cents)}</strong><span className="status pending">Reprogramada</span><ObligationPlanEditor key={item.kind+'-'+item.id+'-'+item.target_period} item={item} period={period} refresh={refresh}/>{item.kind!=='invoice'&&!(item.kind==='occurrence'&&data.occurrences.some(o=>Number(o.id)===item.id&&!!o.goal_id))&&<button type="button" className="small-btn" onClick={()=>{const kind=item.kind;if(kind==='invoice')return;launchCarryover({...item,kind,key:kind+'-'+item.id,goal:false,account_name:data.accounts.find(a=>Number(a.id)===Number(item.account_id))?.name??'Conta não definida',amount_cents:item.remaining_cents,paid_cents:0});}}><Check size={13}/>{item.type==='income'?'Receber':'Pagar'}</button>}</div></div>)}</div>:<p className="carryover-empty">Nenhuma pendência reprogramada para este mês.</p>}
     </div></>)
 },
 {
- id:'occurrences',title:'Contas do mês',description:'Ocorrências e pagamentos das recorrências',icon:RefreshCw,count:items.length,initialSize:'full',initialExpanded:false,
+ id:'occurrences',title:'Contas do mês',description:'Ocorrências e pagamentos das recorrências',icon:RefreshCw,count:items.length,initialSize:'half',initialExpanded:false,
  content:(<><div className="planning-fold-body"><p className="footnote">Previsões geradas pelas recorrências. O lápis edita apenas este mês; o cadastro completo fica em Recorrências cadastradas.</p>
     {sectionSort('occurrences')}
     <div className="table-wrap"><table><thead><tr><th>Descrição</th><th>Vencimento / recebimento</th><th>Previsto</th><th>Realizado</th><th>Situação</th><th>Ações</th></tr></thead><tbody>{sorted(items,'occurrences',{date:r=>r.due_on,name:r=>r.description,amount:r=>r.amount_cents}).map(r=><tr key={r.id}><td><strong>{r.description}</strong><small className="cell-sub">{r.goal_id?'Aporte para meta':r.type==='income'?'Receita':'Despesa'} · {r.behavior==='variable'?'Variável':'Fixa'} · {r.account_name}</small>{tag(r.category_id)}</td><td>{new Date(r.due_on+'T12:00:00').toLocaleDateString('pt-BR')}</td><td>{money(r.amount_cents)}</td><td>{money(r.paid_cents)}</td><td><span className={'status '+(r.status==='paid'?'paid':'pending')}>{status(r)}</span></td><td><div className="planning-actions">{r.status!=='paid'&&r.status!=='cancelled'&&<><button className="small-btn" onClick={()=>launch('pay',r)}><Check size={13}/> {actionLabel(r)}</button><button className="small-btn" onClick={()=>launch('edit',r)} title="Editar só este mês"><Edit2 size={13}/></button></>}{r.status==='pending'&&<button className="small-btn" title="Ignorar este mês" onClick={()=>confirm({title:'Ignorar este mês?',description:'Somente esta ocorrência será ignorada. Os outros meses da recorrência serão preservados.',confirmLabel:'Ignorar ocorrência',successMessage:'Ocorrência ignorada.',onConfirm:()=>send('occurrence-cancel',{id:r.id},true)})}><OctagonX size={13}/></button>}<button className="small-btn" title="Alterar valor-base para os próximos meses" onClick={()=>launch('rule',r)}><RefreshCw size={13}/></button></div></td></tr>)}</tbody></table>{!items.length&&<div className="empty">Nenhuma ocorrência neste mês.</div>}</div></div></>)
 },
 {
- id:'budgets',title:'Orçamentos',description:'Limites de mercado, casa, transporte e cuidados',icon:Wallet,initialSize:'full',initialExpanded:false,
+ id:'budgets',title:'Orçamentos',description:'Limites de mercado, casa, transporte e cuidados',icon:Wallet,initialSize:'half',initialExpanded:false,
  content:(<><MonthlyBudgets data={data} period={period} account="" refresh={refresh}/></>)
 },
 {
- id:'invoices',title:'Faturas dos cartões',description:'Pague e acompanhe suas faturas',icon:CreditCard,initialSize:'full',initialExpanded:false,
+ id:'invoices',title:'Faturas dos cartões',description:'Pague e acompanhe suas faturas',icon:CreditCard,initialSize:'half',initialExpanded:false,
  content:(<><CardInvoices data={data} period={period} account={account} refresh={refresh}/></>)
 },
 {
- id:'installments',title:'Parcelas',description:'Boletos e outros parcelamentos',icon:ReceiptText,count:installments.length,initialSize:'full',initialExpanded:false,
+ id:'installments',title:'Parcelas',description:'Boletos e outros parcelamentos',icon:ReceiptText,count:installments.length,initialSize:'half',initialExpanded:false,
  content:(<><div className="planning-fold-body"><p className="footnote">Parcelas de boleto com vencimento neste mês. Compras no cartão são agrupadas nas faturas automáticas, acima.</p>
     {sectionSort('installments')}
     <div className="table-wrap"><table><thead><tr><th>Compra / parcela</th><th>Vencimento</th><th>Previsto</th><th>Realizado</th><th>Situação</th><th>Ações</th></tr></thead><tbody>{sorted(installments,'installments',{date:i=>i.due_on,name:i=>i.description,amount:i=>i.amount_cents}).map(i=>{const paid=installmentPayment(i),remaining=Math.max(0,i.amount_cents-paid),category=data.purchases.find(p=>p.id===i.purchase_id)?.category_id;return <tr key={i.id}><td><strong>{i.description}</strong><small className="cell-sub">{i.number}ª parcela · {i.method==='card'?'Cartão '+(i.card_name||''):'Boleto'}</small>{tag(category)}</td><td>{new Date(i.due_on+'T12:00:00').toLocaleDateString('pt-BR')}</td><td>{money(i.amount_cents)}</td><td>{money(paid|| (i.paid_on?i.amount_cents:0))}</td><td><span className={'status '+(i.paid_on?'paid':'pending')}>{i.paid_on?'Pago':paid?'Parcial':i.due_on<iso()?'Atrasado':'Previsto'}</span></td><td>{!i.paid_on&&remaining>0?<button className="small-btn" onClick={()=>launchInstallment(i)}><Check size={13}/> Pagar</button>:<span className="status paid">Quitada</span>}</td></tr>})}</tbody></table>{!installments.length&&<div className="empty">Nenhuma parcela com vencimento neste mês.</div>}</div></div></>)
 },
 {
- id:'oneoffs',title:'Transações avulsas',description:'Compromissos pontuais previstos',icon:CalendarDays,count:plannedOneOffs.length,initialSize:'full',initialExpanded:false,
+ id:'oneoffs',title:'Transações avulsas',description:'Compromissos pontuais previstos',icon:CalendarDays,count:plannedOneOffs.length,initialSize:'half',initialExpanded:false,
  content:(<><div className="planning-fold-body"><p className="footnote">Receitas e despesas pontuais, como o 13º salário. Só movimentam o saldo após confirmação.</p>
     {sectionSort('oneoffs')}
     <div className="table-wrap"><table><thead><tr><th>Descrição</th><th>Data prevista</th><th>Valor pendente</th><th>Tipo</th><th>Ações</th></tr></thead><tbody>{sorted(plannedOneOffs,'oneoffs',{date:t=>t.date,name:t=>t.description,amount:t=>t.amount_cents}).map(t=><tr key={t.id}><td><strong>{t.description}</strong><small className="cell-sub">{t.account_name}</small>{tag(t.category_id)}</td><td>{new Date(t.date+'T12:00:00').toLocaleDateString('pt-BR')}</td><td>{money(Math.max(0,t.amount_cents-(data.transactionPayments??[]).filter(p=>p.transaction_id===t.id).reduce((s,p)=>s+p.amount_cents,0)))}</td><td>{t.type==='income'?'Receita':'Despesa'}</td><td><button className="small-btn" onClick={()=>launchOneOff(t)}><Check size={13}/>{t.type==='income'?'Receber':'Pagar'}</button></td></tr>)}</tbody></table>{!plannedOneOffs.length&&<div className="empty">Nenhuma transação avulsa prevista neste mês.</div>}</div></div></>)
@@ -134,11 +134,11 @@ export default function Planning({data,refresh}:Props){
  content:(<><MonthTimeline period={period} todayPeriod={iso().slice(0,7)} closedPeriods={data.monthClosures.map(c=>String(c.period))} projectedCents={sums.projected} budgetAdditionalCents={sums.budgetAdditional??0} onChange={changePeriod}/></>)
 },
 {
- id:'categories',title:'Despesas por categoria',description:'Distribuição de gastos no mês',icon:PieChart,initialSize:'full',initialExpanded:false,
+ id:'categories',title:'Despesas por categoria',description:'Distribuição de gastos no mês',icon:PieChart,initialSize:'half',initialExpanded:false,
  content:(<><ExpenseCategoryChart items={expenseChart} period={period}/></>)
 },
 {
- id:'closing',title:'Conciliação e fechamento',description:'Confira os saldos reais e revise pendências',icon:CalendarCheck,initialSize:'full',initialExpanded:false,
+ id:'closing',title:'Conciliação e fechamento',description:'Confira os saldos reais e revise pendências',icon:CalendarCheck,initialSize:'half',initialExpanded:false,
  content:(<><MonthClosing period={period} refresh={refresh} closures={data.monthClosures||[]} closureAccounts={data.monthClosureAccounts||[]} closurePending={data.monthClosurePending||[]} closureBudgets={data.monthClosureBudgets||[]} obligationPlans={data.obligationPlans||[]}/></>)
 },
 {
@@ -162,7 +162,7 @@ export default function Planning({data,refresh}:Props){
  content:(<><div className="planning-fold-body"><p className="footnote">Essas obrigações continuam registradas, mas não entram nas previsões deste mês. Arquivar não significa pagar ou perdoar uma dívida.</p><div className="carryover-list">{backlog.map(item=><div className="carryover-row" key={item.kind+'-'+item.id}><div className="carryover-info"><strong>{item.description}</strong><small>Vencimento original {new Date(item.due_on+'T12:00:00').toLocaleDateString('pt-BR')} · {item.status==='archived'?'Arquivada':'Sem mês previsto'}</small></div><strong>{money(item.remaining_cents)}</strong><ObligationPlanEditor key={item.kind+'-'+item.id+'-'+item.status} item={item} period={period} refresh={refresh}/></div>)}</div></div></>)
 },]:[]),
 {
- id:'recurrings',title:'Recorrências cadastradas',description:'Gerencie as regras que geram contas mensais',icon:RefreshCw,count:recurrings.length,initialSize:'full',initialExpanded:false,
+ id:'recurrings',title:'Recorrências cadastradas',description:'Gerencie as regras que geram contas mensais',icon:RefreshCw,count:recurrings.length,initialSize:'half',initialExpanded:false,
  content:(<><div className="planning-fold-body"><p className="footnote">Regras que geram as previsões mensais. É possível editar o cadastro inteiro enquanto não houver movimentações nem meses personalizados.</p>
     {sectionSort('recurrings')}
     <div className="purchase-list">{sorted(recurrings,'recurrings',{date:r=>r.start_on,name:r=>r.description,amount:r=>r.amount_cents}).map(r=><div className="purchase-item" key={r.id}><div><strong>{r.description}</strong><small>{r.type==='income'?'Receita':'Despesa'} · {r.behavior==='fixed'?'Fixa':'Variável'} · {money(r.amount_cents)} · {r.status==='active'?'Ativa':r.status==='paused'?'Pausada':'Encerrada'}</small>{tag(r.category_id)}</div><div className="planning-actions">{r.status!=='ended'&&<button className="small-btn" title="Editar cadastro da recorrência" onClick={()=>launchDefinition(r)}><Edit2 size={14}/> Editar</button>}{r.status!=='ended'&&<button className="small-btn" onClick={()=>send('recurring-status',{id:r.id,status:r.status==='active'?'paused':'active'})}>{r.status==='active'?<Pause size={14}/>:<Play size={14}/>}</button>}{r.status!=='ended'&&<button className="small-btn" onClick={()=>confirm({title:'Encerrar recorrência?',description:'Essa recorrência deixará de gerar novos lançamentos. Os registros anteriores serão preservados no histórico financeiro.',confirmLabel:'Encerrar recorrência',successMessage:'Recorrência encerrada. Histórico preservado.',onConfirm:()=>send('recurring-status',{id:r.id,status:'ended'},true)})}>Encerrar</button>}</div></div>)}</div></div></>)
